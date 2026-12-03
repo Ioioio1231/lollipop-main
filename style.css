@@ -838,18 +838,20 @@ html, body {
     margin-bottom: 0;
   }
 
-  /* ----- Хедер ----- */
+  /* ----- Хедер: лого и телефон строго на одной линии ----- */
   .header {
     padding: 10px 15px;
     position: relative;
     flex-wrap: wrap;
-    align-items: center;        /* лого и телефон на одной линии */
+    align-items: center;
     gap: 10px;
+    min-height: 60px;          /* фиксируем высоту строки лого/телефона */
   }
   .logo {
     margin-left: 0;
     display: flex;
     align-items: center;
+    height: 40px;              /* высота = высоте иконки лого */
   }
   .logo-script img {
     height: 40px;
@@ -879,22 +881,26 @@ html, body {
   .phone {
     margin-left: auto;
     display: flex;
-    align-items: center;        /* иконка и номер по центру строки */
+    align-items: center;
+    height: 40px;              /* та же высота, что у лого */
     gap: 6px;
-    line-height: 1;             /* убираем лишнюю высоту строки */
+    line-height: 1;
     margin-right: 0;
   }
   .phone a {
-    margin-right: 0;            /* ключевое: убираем сдвиг на Android */
+    margin-right: 0;
     font-size: 12px;
     display: inline-flex;
     align-items: center;
     line-height: 1;
+    height: 100%;              /* растягиваем на всю высоту .phone */
+    padding: 0;
   }
   .phone img {
     height: 14px;
     width: 14px;
     display: block;
+    margin: 0;
   }
 
   /* ----- Секция 1 ----- */
@@ -962,7 +968,6 @@ html, body {
     font-size: 1.05rem;
     letter-spacing: 1px;
     line-height: 1.6;
-    /* полный сброс обводки для iOS Safari */
     -webkit-text-stroke: 0;
     -webkit-text-stroke-width: 0;
     -webkit-text-fill-color: currentColor;
