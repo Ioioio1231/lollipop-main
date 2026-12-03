@@ -1422,3 +1422,272 @@ select {
     }
   }
 }
+
+
+/* =========================================================
+   ФИНАЛЬНЫЙ ФИКС: ОДИН ШРИФТ + ВЫРАВНИВАНИЕ ШАПКИ
+   HTML НЕ ТРЕБУЕТ ИЗМЕНЕНИЙ
+   Этот блок должен оставаться последним в style.css.
+========================================================= */
+
+/* На всех устройствах принудительно используем обычный Roboto.
+   Это убирает Dancing Script и системные подстановки Safari/iOS. */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+    font-family: 'Roboto', Arial, sans-serif !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-synthesis: none;
+}
+
+/* Сохраняем обычную насыщенность текста и единый рендеринг */
+body {
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ---------------- МОБИЛЬНАЯ ШАПКА ----------------
+   В HTML ссылка логотипа тоже имеет class="logo".
+   Отдельно сбрасываем стили вложенного .logo,
+   чтобы он не смещал весь блок на Android. */
+@media screen and (max-width: 768px) {
+    .header {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) max-content !important;
+        grid-template-rows: auto auto !important;
+        align-items: center !important;
+        justify-content: initial !important;
+        column-gap: 8px !important;
+        row-gap: 8px !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10px 12px !important;
+        box-sizing: border-box !important;
+        flex-wrap: initial !important;
+    }
+
+    /* Внешний контейнер логотипа */
+    .header > .logo {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        align-self: center !important;
+        justify-self: start !important;
+        gap: 7px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+        transform: none !important;
+    }
+
+    /* Вложенная ссылка, у которой в HTML тоже class="logo" */
+    .header > .logo > a.logo {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        line-height: 0 !important;
+        transform: none !important;
+    }
+
+    .header > .logo > a.logo .logo-script {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 0 !important;
+    }
+
+    .header > .logo > a.logo .logo-script img {
+        display: block !important;
+        width: auto !important;
+        height: 38px !important;
+        max-width: 48px !important;
+        margin: 0 !important;
+        object-fit: contain !important;
+    }
+
+    /* Текст Lollipop / KIDS SCHOOL */
+    .header > .logo > div:not(.logo-script) {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.15 !important;
+    }
+
+    .header .logo-name {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 16px !important;
+        line-height: 1.15 !important;
+        white-space: nowrap !important;
+    }
+
+    .header .logo-sub {
+        display: block !important;
+        margin: 2px 0 0 !important;
+        padding: 0 !important;
+        font-size: 10px !important;
+        line-height: 1.15 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Телефон — та же строка и вертикальный центр, что и логотип */
+    .header > .phone {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        align-self: center !important;
+        justify-self: end !important;
+        justify-content: flex-end !important;
+        width: max-content !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 5px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        transform: none !important;
+        position: relative !important;
+        top: 0 !important;
+    }
+
+    .header > .phone img {
+        display: block !important;
+        flex: 0 0 14px !important;
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        object-fit: contain !important;
+        vertical-align: middle !important;
+    }
+
+    .header > .phone a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        letter-spacing: 0 !important;
+        vertical-align: middle !important;
+        position: static !important;
+        transform: none !important;
+    }
+
+    /* Навигация располагается отдельной строкой */
+    .header > .nav {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 7px 0 0 !important;
+        border-top: 1px solid #eee !important;
+        gap: 4px 18px !important;
+        order: initial !important;
+    }
+
+    .header > .nav a {
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 3px 0 !important;
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+        white-space: nowrap !important;
+    }
+}
+
+/* Узкие телефоны: уменьшаем элементы, но не меняем выравнивание */
+@media screen and (max-width: 380px) {
+    .header {
+        column-gap: 5px !important;
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+    }
+
+    .header > .logo {
+        gap: 5px !important;
+    }
+
+    .header > .logo > a.logo .logo-script img {
+        height: 34px !important;
+        max-width: 42px !important;
+    }
+
+    .header .logo-name {
+        font-size: 14px !important;
+    }
+
+    .header .logo-sub {
+        font-size: 9px !important;
+    }
+
+    .header > .phone {
+        gap: 3px !important;
+    }
+
+    .header > .phone img {
+        flex-basis: 12px !important;
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    .header > .phone a {
+        font-size: 11px !important;
+    }
+
+    .header > .nav {
+        gap: 4px 12px !important;
+    }
+
+    .header > .nav a {
+        font-size: 12px !important;
+    }
+}
