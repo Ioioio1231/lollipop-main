@@ -191,8 +191,6 @@ html, body {
     font-size:1.5rem;
 
 
-    -webkit-text-stroke: 0.5px rgb(255, 221, 221); 
-    paint-order: stroke fill;
 
     letter-spacing: 3px;
     line-height: 1.5;
