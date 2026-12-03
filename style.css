@@ -1691,3 +1691,32 @@ select {
         font-size: 12px !important;
     }
 }
+
+
+/* ============================================================
+   ТОЛЬКО ДЛЯ iPHONE / SAFARI: обычный аккуратный шрифт в p
+   Android и компьютер этим блоком не затрагиваются.
+   ============================================================ */
+@supports (-webkit-touch-callout: none) {
+    p,
+    p span,
+    p a,
+    p strong,
+    p em,
+    p b,
+    p i,
+    .training-block p,
+    .age-block p,
+    .english-info-p,
+    #english-first-p,
+    .contacts-right p,
+    .modal-content p,
+    .footer p {
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-style: normal !important;
+        font-weight: 400;
+        letter-spacing: normal !important;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis: none;
+    }
+}
