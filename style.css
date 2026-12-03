@@ -832,10 +832,19 @@ html, body {
     padding: 10px 15px;
     position: relative;
     flex-wrap: wrap;
+    align-items: center;        /* лого и телефон на одной линии */
     gap: 10px;
   }
-  .logo { margin-left: 0; }
-  .logo-script img { height: 40px; width: auto; }
+  .logo {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+  }
+  .logo-script img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
 
   .nav {
     order: 3;
@@ -856,9 +865,25 @@ html, body {
     line-height: 1.4;
   }
 
-  .phone { margin-left: auto; gap: 6px; }
-  .phone a { margin-right: 0; font-size: 14px; }
-  .phone img { height: 14px; width: 14px; }
+  .phone {
+    margin-left: auto;
+    display: flex;
+    align-items: center;        /* иконка и номер по центру строки */
+    gap: 6px;
+    line-height: 1;             /* убираем лишнюю высоту строки */
+  }
+  .phone a {
+    margin-right: 0;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+  .phone img {
+    height: 14px;
+    width: 14px;
+    display: block;
+  }
 
   /* ----- Секция 1 ----- */
   .section-english-first { width: 90%; padding-top: 25px; }
