@@ -1796,51 +1796,50 @@ select {
 }
 
 
-/* ===== Оверлей для увеличения фото отзыва (тач-устройства) ===== */
+/* ===== Оверлей для увеличения фото отзыва (работает на Android и iPhone) ===== */
 .review-zoom-overlay {
-  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(94, 70, 48, 0.55);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
+.review-zoom-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.review-zoom-overlay img {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 4px dashed white;
+  box-shadow: 0 25px 80px rgba(94, 70, 48, 0.55);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.review-zoom-overlay.is-active img {
+  transform: scale(1);
+}
+
+/* Курсор только для тач-устройств — не критично для работы */
 @media (hover: none) and (pointer: coarse) {
   .reviews-photo-block .photo-wrapper {
     cursor: zoom-in;
-  }
-
-  .review-zoom-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(94, 70, 48, 0.55);
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    padding: 20px;
-    box-sizing: border-box;
-  }
-
-  .review-zoom-overlay.is-active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .review-zoom-overlay img {
-    max-width: 92vw;
-    max-height: 88vh;
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-    border: 4px dashed white;
-    box-shadow: 0 25px 80px rgba(94, 70, 48, 0.55);
-    transform: scale(0.9);
-    transition: transform 0.3s ease;
-    display: block;
-  }
-
-  .review-zoom-overlay.is-active img {
-    transform: scale(1);
   }
 }
 
@@ -1849,21 +1848,21 @@ select {
   .contacts-left {
     display: flex;
     flex-direction: column;
-    align-items: center;        /* центрируем p по горизонтали */
+    align-items: center;
     justify-content: center;
     width: 100%;
     text-align: center;
   }
 
   .contacts-left p {
-    justify-content: center;    /* иконка + ссылка по центру */
+    justify-content: center;
     width: 100%;
     margin-left: 0;
     margin-right: 0;
   }
 
   .contacts-left .icon {
-    margin-left: 0;             /* убираем сдвиг иконки */
+    margin-left: 0;
     margin-right: 0;
   }
 
