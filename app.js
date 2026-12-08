@@ -22,3 +22,49 @@ document.addEventListener('keydown', (e) => {
     modalOpenActive.classList.remove('active');
   }
 });
+
+
+
+//отзывы приближать
+(function () {
+  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (!isTouch) return;
+
+  const block = document.querySelector('.reviews-photo-block');
+  const overlay = document.getElementById('reviewZoom');
+  if (!block || !overlay) return;
+
+  const overlayImg = overlay.querySelector('img');
+
+  function openZoom(src) {
+    overlayImg.src = src;
+    overlay.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeZoom() {
+    overlay.classList.remove('is-active');
+    document.body.style.overflow = '';
+    setTimeout(() => { overlayImg.src = ''; }, 300);
+  }
+
+  block.addEventListener('click', function (e) {
+    const img = e.target.closest('.photo-wrapper img');
+    if (!img) return;
+    openZoom(img.src);
+  });
+
+  overlay.addEventListener('click', closeZoom);
+
+  window.addEventListener('scroll', function () {
+    if (overlay.classList.contains('is-active')) closeZoom();
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function () {
+    if (overlay.classList.contains('is-active')) closeZoom();
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeZoom();
+  });
+})();
