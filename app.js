@@ -1,41 +1,36 @@
 // Модалка открыть
+const englishOpenModalBtn = document.querySelector('#english-first-modal-btn');
+const modalOpenActive = document.querySelector('#modal');
 
-let englishOpenModalBtn = document.querySelector('#english-first-modal-btn')
-let modalOpenActive = document.querySelector('#modal')
+if (englishOpenModalBtn && modalOpenActive) {
+  englishOpenModalBtn.addEventListener('click', () => {
+    modalOpenActive.classList.toggle('active');
+  });
+}
 
+// Модалка закрыть
+const closeModalBtn = document.querySelector('#close-modal');
 
-englishOpenModalBtn.addEventListener('click',()=>{
-    modalOpenActive.classList.toggle('active')
-    
-})
-
-
-//Модалка закрыть
-
-let closeModalBtn = document.querySelector('#close-modal')
-closeModalBtn.addEventListener('click',()=>{
-    modalOpenActive.classList.remove('active')
-})
+if (closeModalBtn && modalOpenActive) {
+  closeModalBtn.addEventListener('click', () => {
+    modalOpenActive.classList.remove('active');
+  });
+}
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modalOpenActive.classList.contains('active')) {
+  if (e.key === 'Escape' && modalOpenActive && modalOpenActive.classList.contains('active')) {
     modalOpenActive.classList.remove('active');
   }
 });
 
-
-
-//отзывы приближать
+// Отзывы приближать
 (function () {
-  // Работает на любом тач-устройстве: Android и iPhone
-  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
-  if (!isTouch) return;
-
   const block = document.querySelector('.reviews-photo-block');
   const overlay = document.getElementById('reviewZoom');
   if (!block || !overlay) return;
 
   const overlayImg = overlay.querySelector('img');
+  if (!overlayImg) return;
 
   function openZoom(src) {
     overlayImg.src = src;
