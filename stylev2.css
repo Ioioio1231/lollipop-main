@@ -85,7 +85,8 @@ select {
 
 .logo-sub {
   font-size: 12px;
-  color: #aaa56d;
+  /* color: #aaa56d; */
+    color: black;
   font-family: 'Roboto', Arial, sans-serif;
   font-synthesis: none;
 }
