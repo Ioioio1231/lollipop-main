@@ -27,7 +27,8 @@ document.addEventListener('keydown', (e) => {
 
 //отзывы приближать
 (function () {
-  const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  // Работает на любом тач-устройстве: Android и iPhone
+  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   if (!isTouch) return;
 
   const block = document.querySelector('.reviews-photo-block');
